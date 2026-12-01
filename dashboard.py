@@ -12,23 +12,60 @@ st.set_page_config(page_title="Glow Beauty Store | EDS", page_icon="💄", layou
 
 @st.cache_data(ttl=10)
 def load_data():
-    conn = mysql.connector.connect(
-        host=os.getenv("DB_HOST","127.0.0.1"),
-        port=int(os.getenv("DB_PORT","3306")),
-        user=os.getenv("DB_USER","root"),
-        password=os.getenv("DB_PASSWORD",""),
-        database=os.getenv("DB_NAME","glow_beauty_store"),
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    data_dir = os.path.join(base_dir, "data")
+
+    # Membaca data produk dan stok
+    products = pd.read_excel(
+        os.path.join(data_dir, "products_inventory.xlsx")
     )
-    products = pd.read_sql("""SELECT p.*, i.stock_qty, i.minimum_stock
-        FROM products p JOIN inventory i ON p.product_id=i.product_id""", conn)
-    sales = pd.read_sql("""SELECT s.sale_id,s.sale_date,d.product_id,p.product_name,p.category,
-        d.quantity,d.unit_price,d.subtotal FROM sales s
-        JOIN sale_details d ON s.sale_id=d.sale_id
-        JOIN products p ON d.product_id=p.product_id""", conn)
-    reviews = pd.read_sql("""SELECT r.review_id,r.review_date,r.review_text,p.product_name
-        FROM reviews r JOIN products p ON r.product_id=p.product_id""", conn)
-    conn.close()
+
+    # Membaca data penjualan
+    sales = pd.read_csv(
+        os.path.join(data_dir, "sales.csv")
+    )
+
+    # Menghitung subtotal penjualan
+    sales["subtotal"] = sales["quantity"] * sales["unit_price"]
+
+    # Menggabungkan data penjualan dengan nama produk
+    sales = sales.merge(
+        products[["product_id", "product_name", "category"]],
+        on="product_id",
+        how="left"
+    )
+
+    # Membaca data ulasan pelanggan
+    review_file = os.path.join(data_dir, "customer_reviews.txt")
+
+    with open(review_file, "r", encoding="utf-8") as file:
+        review_text = file.read()
+
+    review_list = []
+
+    for block in review_text.split("---"):
+        record = {}
+
+        for line in block.strip().splitlines():
+            if ":" in line:
+                key, value = line.split(":", 1)
+                record[key.strip().lower().replace(" ", "_")] = value.strip()
+
+        if "review_id" in record:
+            review_list.append(record)
+
+    reviews = pd.DataFrame(review_list)
+
+    # Menggabungkan ulasan dengan nama produk
+    reviews = reviews.merge(
+        products[["product_id", "product_name"]],
+        on="product_id",
+        how="left"
+    )
+
     sales["sale_date"] = pd.to_datetime(sales["sale_date"])
+    reviews["review_date"] = pd.to_datetime(reviews["review_date"])
+
     return products, sales, reviews
 
 st.title("💄 Glow Beauty Store")
