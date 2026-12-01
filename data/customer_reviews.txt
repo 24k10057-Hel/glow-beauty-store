@@ -1,0 +1,103 @@
+DATA ULASAN PELANGGAN SIMULASI - GLOW BEAUTY STORE
+Format setiap ulasan: Review ID, Product ID, Review Date, Review Text
+
+Review ID: R001
+Product ID: P001
+Review Date: 2026-11-02
+Review Text: Cushion nyaman dipakai dan hasilnya cukup natural.
+---
+Review ID: R002
+Product ID: P006
+Review Date: 2026-11-03
+Review Text: Warna lip cream bagus, tetapi agak kering setelah beberapa jam.
+---
+Review ID: R003
+Product ID: P003
+Review Date: 2026-11-04
+Review Text: Concealer mudah dibaurkan dan cocok untuk pemakaian harian.
+---
+Review ID: R004
+Product ID: P005
+Review Date: 2026-11-05
+Review Text: Blush memberikan warna yang segar dan mudah diratakan.
+---
+Review ID: R005
+Product ID: P002
+Review Date: 2026-11-06
+Review Text: Coverage foundation cukup bagus untuk acara.
+---
+Review ID: R006
+Product ID: P009
+Review Date: 2026-11-07
+Review Text: Sunscreen terasa ringan dan tidak lengket.
+---
+Review ID: R007
+Product ID: P007
+Review Date: 2026-11-08
+Review Text: Harganya terjangkau dan pilihan warnanya menarik.
+---
+Review ID: R008
+Product ID: P008
+Review Date: 2026-11-09
+Review Text: Teksturnya lembut dan mudah menyerap.
+---
+Review ID: R009
+Product ID: P010
+Review Date: 2026-11-10
+Review Text: Bedak membantu tampilan makeup terlihat lebih halus.
+---
+Review ID: R010
+Product ID: P011
+Review Date: 2026-11-11
+Review Text: Warnanya cantik, tetapi perlu diaplikasikan sedikit demi sedikit.
+---
+Review ID: R011
+Product ID: P012
+Review Date: 2026-11-12
+Review Text: Lip tint nyaman dan warnanya terlihat natural.
+---
+Review ID: R012
+Product ID: P004
+Review Date: 2026-11-13
+Review Text: Concealer cukup membantu menutupi noda pada wajah.
+---
+Review ID: R013
+Product ID: P001
+Review Date: 2026-11-14
+Review Text: Produk sesuai deskripsi dan kemasannya praktis.
+---
+Review ID: R014
+Product ID: P006
+Review Date: 2026-11-15
+Review Text: Warna tahan cukup lama untuk aktivitas sehari-hari.
+---
+Review ID: R015
+Product ID: P009
+Review Date: 2026-11-16
+Review Text: Tekstur ringan dan mudah digunakan sebelum makeup.
+---
+Review ID: R016
+Product ID: P003
+Review Date: 2026-11-17
+Review Text: Hasilnya bagus, namun pilihan shade perlu diperhatikan.
+---
+Review ID: R017
+Product ID: P005
+Review Date: 2026-11-18
+Review Text: Pigmentasi cukup baik dan mudah dibaurkan.
+---
+Review ID: R018
+Product ID: P002
+Review Date: 2026-11-19
+Review Text: Foundation terasa nyaman setelah diaplikasikan.
+---
+Review ID: R019
+Product ID: P012
+Review Date: 2026-11-20
+Review Text: Warnanya cantik untuk tampilan sehari-hari.
+---
+Review ID: R020
+Product ID: P008
+Review Date: 2026-11-21
+Review Text: Kulit terasa lembap setelah menggunakan produk.
+---
